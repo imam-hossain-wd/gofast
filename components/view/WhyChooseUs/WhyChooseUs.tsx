@@ -1,3 +1,4 @@
+// components/sections/WhyChooseUs.tsx
 
 import Link from "next/link";
 import {
@@ -20,16 +21,18 @@ const BENEFITS = [
     icon: RiFlashlightFill,
     title: "Rapid Onsite Response",
     description: "Fast mobile mechanic assistance, wherever you are.",
-  },
-  {
-    icon: RiComputerLine,
-    title: "Advanced Diagnostics",
-    description: "Accurate fault detection for smarter repairs.",
+    featured: true,
   },
   {
     icon: RiMoneyDollarCircleLine,
     title: "Transparent Upfront Pricing",
     description: "Clear estimates with no surprise charges.",
+    featured: true,
+  },
+  {
+    icon: RiComputerLine,
+    title: "Advanced Diagnostics",
+    description: "Accurate fault detection for smarter repairs.",
   },
   {
     icon: Ri24HoursLine,
@@ -64,86 +67,129 @@ export function WhyChooseUs() {
   return (
     <section
       aria-labelledby="why-title"
-      className="relative isolate overflow-hidden bg-background py-8"
+      className="relative isolate overflow-hidden bg-[#0a0a0b] py-8 text-white sm:py-20 lg:py-24"
     >
-      {/* Subtle background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute -top-32 right-0 size-80 rounded-full bg-primary/[0.07] blur-[100px]" />
-        <div className="absolute -bottom-32 left-0 size-72 rounded-full bg-primary/[0.05] blur-[100px]" />
+      {/* ==============================================================
+          BACKGROUND — obsidian + amber aurora + grid + grain
+      ============================================================== */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* Radial obsidian vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_100%_75%_at_50%_0%,#17130f_0%,#0a0a0b_55%,#060607_100%)]" />
+
+        {/* Amber aurora — top center */}
+        <div className="absolute -top-40 left-1/2 h-[560px] w-[880px] -translate-x-1/2 rounded-full bg-[#f5b942]/[0.12] blur-[150px]" />
+        <div className="absolute top-[18%] right-[12%] h-[280px] w-[280px] rounded-full bg-[#f5b942]/[0.08] blur-[100px]" />
+
+        {/* Masked blueprint grid */}
+        <div
+          className="absolute inset-0 opacity-[0.05]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #f5b942 1px, transparent 1px), linear-gradient(to bottom, #f5b942 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+            maskImage:
+              "radial-gradient(ellipse 120% 90% at 50% 0%, black 20%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 120% 90% at 50% 0%, black 20%, transparent 80%)",
+          }}
+        />
+
+        {/* Film grain */}
+        <div
+          className="absolute inset-0 opacity-[0.035] mix-blend-overlay"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          }}
+        />
+
+        {/* Top hairline */}
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#f5b942]/30 to-transparent" />
       </div>
 
-      <div className="mx-auto w-full px-4 sm:px-6 lg:px-8">
-
-        {/* Section heading */}
-        <div className="mx-auto w-[90%] text-center">
-
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-            <span className="size-1.5 rounded-full bg-primary" />
-            Why Drivers Choose Us · {city}
-          </span>
-
+      <div className="relative mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        {/* ============================================================
+            HEADER — centered on mobile, left-aligned on desktop
+        ============================================================ */}
+        <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:max-w-2xl lg:text-left">
           <h2
             id="why-title"
-            className="mt-4 text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[42px]"
+            className="mt-4 text-balance font-serif text-[clamp(1.9rem,4.2vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white"
           >
-            Car Care Made{" "}
-            <span className="text-primary">Simple.</span>
+            Car care made{" "}
+            <span className="italic text-[#f5b942] drop-shadow-[0_0_24px_rgba(245,185,66,0.4)]">
+              simple.
+            </span>
             <br className="hidden sm:block" />
-            Service You Can Trust.
+            Service you can trust.
           </h2>
 
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Expert mobile mechanics, honest pricing and reliable car repairs
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/55 sm:text-base lg:mx-0">
+            Expert mobile mechanics, honest pricing, and reliable car repairs
             delivered right to your location.
           </p>
         </div>
 
-        {/* Benefit cards */}
-        <div className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-
-          {BENEFITS.map((benefit, index) => {
+        {/* ============================================================
+            BENTO GRID — 2 featured + 6 standard, strict alignment
+        ============================================================ */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          {BENEFITS.map((benefit) => {
             const Icon = benefit.icon;
+            const isFeatured = "featured" in benefit && benefit.featured;
 
             return (
               <article
                 key={benefit.title}
-                className="group relative flex min-w-0 flex-col rounded-2xl border border-border/80 bg-card/80 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/[0.06] sm:p-5 lg:p-6"
+                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#f5b942]/40 hover:bg-white/[0.05] hover:shadow-[0_0_36px_-8px_rgba(245,185,66,0.35)] ${
+                  isFeatured ? "sm:col-span-2 lg:col-span-2" : ""
+                }`}
               >
-                {/* Icon */}
-                <div className="flex size-10 items-center justify-center rounded-xl bg-primary text-white transition-all duration-300  sm:size-11">
-                  <Icon className="size-5" />
+                {/* Top accent line on hover */}
+                <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-transparent via-[#f5b942] to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+
+                {/* Icon tile */}
+                <div
+                  className={`flex shrink-0 items-center justify-center rounded-xl border border-[#f5b942]/25 bg-[#f5b942]/10 text-[#f5b942] shadow-[0_0_20px_-6px_rgba(245,185,66,0.5)] transition-colors duration-300 group-hover:bg-[#f5b942]/15 ${
+                    isFeatured ? "size-12" : "size-11"
+                  }`}
+                >
+                  <Icon className={isFeatured ? "size-6" : "size-5"} />
                 </div>
 
-                {/* Content */}
-                <h3 className="mt-4 text-sm font-bold leading-snug text-foreground sm:text-base">
+                {/* Title */}
+                <h3
+                  className={`mt-4 font-bold leading-snug tracking-tight text-white ${
+                    isFeatured ? "text-lg sm:text-xl" : "text-base"
+                  }`}
+                >
                   {benefit.title}
                 </h3>
 
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                {/* Description */}
+                <p
+                  className={`mt-2 leading-relaxed text-white/55 ${
+                    isFeatured ? "text-sm sm:text-[15px]" : "text-[13px]"
+                  }`}
+                >
                   {benefit.description}
                 </p>
 
-                {/* Bottom accent */}
-                <div className="mt-4 flex items-center gap-1.5 text-[10px] font-semibold text-primary sm:text-xs">
+                {/* Bottom check — pushed to bottom for equal-height alignment */}
+                <div className="mt-auto flex items-center gap-1.5 pt-5 text-[11px] font-semibold text-[#f5b942]">
                   <RiCheckLine className="size-3.5" />
                   <span>Our service promise</span>
                 </div>
-
-                {/* Hover accent */}
-                <span className="absolute inset-x-4 bottom-0 h-[2px] origin-left scale-x-100 rounded-full bg-primary transition-transform duration-300 sm:inset-x-6" />
               </article>
             );
           })}
-
         </div>
 
-        {/* Compact trust & CTA */}
-        <div className="mx-auto mt-6 flex max-w-5xl flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-card/70 p-4 sm:mt-8 sm:flex-row sm:px-6 sm:py-5">
-
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-start">
+        {/* ============================================================
+            TRUST BAR + CTA — dark glass strip
+        ============================================================ */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-xl sm:flex-row sm:px-6 sm:py-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
             {[
               "Expert Mechanics",
               "Transparent Quotes",
@@ -151,9 +197,11 @@ export function WhyChooseUs() {
             ].map((item) => (
               <span
                 key={item}
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground sm:text-xs"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85"
               >
-                <RiCheckLine className="size-3.5 text-primary" />
+                <span className="flex size-4 items-center justify-center rounded-full bg-[#f5b942]/15 shadow-[0_0_12px_-2px_rgba(245,185,66,0.6)]">
+                  <RiCheckLine className="size-2.5 text-[#f5b942]" />
+                </span>
                 {item}
               </span>
             ))}
@@ -161,14 +209,19 @@ export function WhyChooseUs() {
 
           <Link
             href="/services"
-            className="group inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:brightness-110 sm:w-auto"
+            className="group inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#f7c65a] to-[#e0a52e] px-6 text-sm font-bold text-[#1a1305] shadow-[0_0_28px_-4px_rgba(245,185,66,0.65)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_36px_-4px_rgba(245,185,66,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b942] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] sm:w-auto"
           >
-            Explore Our Services
-            <RiArrowRightLine className="size-4 transition-transform group-hover:translate-x-1" />
+            Explore our services
+            <RiArrowRightLine className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
-
         </div>
       </div>
+
+      {/* Bottom hairline glow */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f5b942]/30 to-transparent"
+      />
     </section>
   );
 }

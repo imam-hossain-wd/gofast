@@ -1,90 +1,14 @@
-// app/(marketing)/_components/who-we-are.tsx
-
-import Link from "next/link";
 import Image from "next/image";
 import {
-    RiArrowRightLine,
-    RiArrowRightUpLine,
     RiShieldCheckFill,
-    RiTimeFill,
-    RiUserStarFill,
-    RiMapPinFill,
-    RiCheckLine,
-    RiBatteryChargeFill,
     RiVerifiedBadgeFill,
-    RiFlashlightFill,
-    RiPhoneFill,
     RiStarFill,
-    RiToolsFill,
-    RiCustomerServiceFill,
     RiDoubleQuotesL,
-    RiArrowDownLine,
 } from "@remixicon/react";
 import { SiteConfig } from "@/config/siteConfig";
 import { aboutUs } from "@/data/businessInfo";
 import { banners} from "@/config/imageConfig";
 
-const HIGHLIGHTS = [
-    {
-        icon: RiTimeFill,
-        value: "5–30",
-        unit: "min",
-        label: "Response Time",
-    },
-    {
-        icon: RiUserStarFill,
-        value: "500+",
-        unit: "",
-        label: "Happy Drivers",
-    },
-    {
-        icon: RiMapPinFill,
-        value: "16+",
-        unit: "",
-        label: "Service Areas",
-    },
-    {
-        icon: RiShieldCheckFill,
-        value: "100%",
-        unit: "",
-        label: "Guaranteed Work",
-    },
-];
-
-const CORE_VALUES = [
-    {
-        icon: RiToolsFill,
-        title: "Certified Technicians",
-        description:
-            "Multi-brand ASE-trained mechanics with years of hands-on expertise.",
-        stat: "15+ yrs",
-        statLabel: "avg experience",
-    },
-    {
-        icon: RiFlashlightFill,
-        title: "Dealer-Grade Equipment",
-        description:
-            "State-of-the-art diagnostic scanners and specialized tools on every van.",
-        stat: "90%",
-        statLabel: "onsite fix rate",
-    },
-    {
-        icon: RiBatteryChargeFill,
-        title: "Genuine OEM Parts",
-        description:
-            "Only authentic Varta, Amaron & ACDelco batteries and components.",
-        stat: "100%",
-        statLabel: "genuine parts",
-    },
-    {
-        icon: RiCustomerServiceFill,
-        title: "24/7 Emergency Coverage",
-        description:
-            "Dedicated rescue teams operating round-the-clock, all year long.",
-        stat: "365",
-        statLabel: "days open",
-    },
-];
 
 export default function WhoWeAre() {
     const { foundedYear, brandName, city } = SiteConfig;
