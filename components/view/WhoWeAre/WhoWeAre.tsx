@@ -1,239 +1,279 @@
+// app/(marketing)/_components/who-we-are.tsx
+
 import Link from "next/link";
 import Image from "next/image";
 import {
-  RiArrowRightLine,
-  RiArrowRightUpLine,
-  RiShieldCheckFill,
-  RiTimeFill,
-  RiUserStarFill,
-  RiMapPinFill,
-  RiBatteryChargeFill,
-  RiVerifiedBadgeFill,
-  RiFlashlightFill,
-  RiPhoneFill,
-  RiStarFill,
-  RiToolsFill,
-  RiCustomerServiceFill,
-  RiCheckDoubleFill,
-  RiQuillPenLine,
-  RiRoadMapLine,
+    RiArrowRightLine,
+    RiArrowRightUpLine,
+    RiShieldCheckFill,
+    RiTimeFill,
+    RiUserStarFill,
+    RiMapPinFill,
+    RiCheckLine,
+    RiBatteryChargeFill,
+    RiVerifiedBadgeFill,
+    RiFlashlightFill,
+    RiPhoneFill,
+    RiStarFill,
+    RiToolsFill,
+    RiCustomerServiceFill,
+    RiDoubleQuotesL,
+    RiArrowDownLine,
 } from "@remixicon/react";
-
 import { SiteConfig } from "@/config/siteConfig";
-import { banners} from "@/config/imageConfig";
 import { aboutUs } from "@/data/businessInfo";
-
-/* ------------------------------------------------------------------ */
-/*  Local data — the "field protocol" ledger                          */
-/* ------------------------------------------------------------------ */
-const PROTOCOLS = [
-  {
-    n: "01",
-    icon: RiToolsFill,
-    title: "Certified technicians",
-    description:
-      "Multi-brand ASE-trained mechanics with years of hands-on, on-site expertise.",
-    tag: "Team",
-  },
-  {
-    n: "02",
-    icon: RiFlashlightFill,
-    title: "Dealer-grade equipment",
-    description:
-      "State-of-the-art diagnostic scanners and specialized tools ride on every van.",
-    tag: "Tools",
-  },
-  {
-    n: "03",
-    icon: RiBatteryChargeFill,
-    title: "Genuine OEM parts",
-    description:
-      "Only authentic Varta, Amaron & ACDelco batteries and matching components.",
-    tag: "Parts",
-  },
-  {
-    n: "04",
-    icon: RiCustomerServiceFill,
-    title: "24/7 emergency coverage",
-    description:
-      "Dedicated rescue teams operating round-the-clock, across all of Dubai.",
-    tag: "Service",
-  },
-] as const;
+import { banners} from "@/config/imageConfig";
 
 const HIGHLIGHTS = [
-  { icon: RiTimeFill, value: "5–30", unit: "min", label: "Response" },
-  { icon: RiUserStarFill, value: "500+", unit: "", label: "Happy drivers" },
-  { icon: RiMapPinFill, value: "16+", unit: "", label: "Service areas" },
-  { icon: RiShieldCheckFill, value: "100", unit: "%", label: "Guaranteed" },
-] as const;
+    {
+        icon: RiTimeFill,
+        value: "5–30",
+        unit: "min",
+        label: "Response Time",
+    },
+    {
+        icon: RiUserStarFill,
+        value: "500+",
+        unit: "",
+        label: "Happy Drivers",
+    },
+    {
+        icon: RiMapPinFill,
+        value: "16+",
+        unit: "",
+        label: "Service Areas",
+    },
+    {
+        icon: RiShieldCheckFill,
+        value: "100%",
+        unit: "",
+        label: "Guaranteed Work",
+    },
+];
 
-export function WhoWeAre() {
-  const { foundedYear, city, displayNumber, numberCallLink } = SiteConfig;
+const CORE_VALUES = [
+    {
+        icon: RiToolsFill,
+        title: "Certified Technicians",
+        description:
+            "Multi-brand ASE-trained mechanics with years of hands-on expertise.",
+        stat: "15+ yrs",
+        statLabel: "avg experience",
+    },
+    {
+        icon: RiFlashlightFill,
+        title: "Dealer-Grade Equipment",
+        description:
+            "State-of-the-art diagnostic scanners and specialized tools on every van.",
+        stat: "90%",
+        statLabel: "onsite fix rate",
+    },
+    {
+        icon: RiBatteryChargeFill,
+        title: "Genuine OEM Parts",
+        description:
+            "Only authentic Varta, Amaron & ACDelco batteries and components.",
+        stat: "100%",
+        statLabel: "genuine parts",
+    },
+    {
+        icon: RiCustomerServiceFill,
+        title: "24/7 Emergency Coverage",
+        description:
+            "Dedicated rescue teams operating round-the-clock, all year long.",
+        stat: "365",
+        statLabel: "days open",
+    },
+];
 
-  return (
-    <section
-      aria-labelledby="who-title"
-      className="relative overflow-hidden border-t border-border bg-background w-[95%] mx-auto py-5"
-    >
-      {/* ==============================================================
-          BACKDROP — horizontal rulings + margin spine (magazine feel)
-      ============================================================== */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        {/* Horizontal ruling lines */}
-        <div
-          className="absolute inset-0 opacity-[0.35] dark:opacity-[0.18]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px)",
-            backgroundSize: "100% 72px",
-            maskImage:
-              "radial-gradient(ellipse 120% 90% at 0% 50%, black 20%, transparent 90%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 120% 90% at 0% 50%, black 20%, transparent 90%)",
-          }}
-        />
-        {/* Vertical "margin spine" — visible on desktop */}
-        <div className="absolute inset-y-0 left-8 hidden w-px bg-gradient-to-b from-transparent via-border to-transparent lg:block xl:left-12" />
-        <div className="absolute inset-y-0 left-10 hidden w-px bg-primary/15 lg:block xl:left-[3.25rem]" />
-      </div>
+export default function WhoWeAre() {
+    const { foundedYear, brandName, city } = SiteConfig;
 
-      
-{/* ============================================================
-    INTRODUCTION — LEFT CONTENT / RIGHT IMAGE
-============================================================ */}
-<div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
+    return (
+        <section className="relative overflow-hidden bg-background py-10">
+            {/* ============================================================
+                BACKGROUND — Layered editorial atmosphere
+            ============================================================ */}
+            <div className="pointer-events-none absolute inset-0">
+                <div className="absolute -left-40 top-1/4 h-[600px] w-[600px] rounded-full bg-primary/[0.05] blur-[140px]" />
+                <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary/[0.04] blur-[120px]" />
 
-  {/* LEFT — CONTENT */}
-  <div className="min-w-0 max-w-2xl">
+                <div
+                    className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
+                    style={{
+                        backgroundImage: `linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)`,
+                        backgroundSize: "80px 80px",
+                        maskImage:
+                            "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%)",
+                        WebkitMaskImage:
+                            "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%)",
+                    }}
+                />
+            </div>
 
-    <header>
-      <div className="flex items-center gap-3">
-        <span className="h-px w-8 shrink-0 bg-primary" />
-        <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary sm:text-[11px]">
-          Who we are · Field Notes
-        </span>
-      </div>
+            <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-      <h2
-        id="who-title"
-        className="mt-5 font-serif text-[clamp(2rem,4.2vw,3.7rem)] font-bold leading-[1.08] tracking-[-0.035em] text-foreground"
-      >
-        A rescue team{" "}
-        <span className="relative inline-block">
-          <span className="relative z-10 italic text-primary">
-            built
-          </span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 300 24"
-            className="absolute -bottom-1 left-0 z-0 h-2.5 w-full text-primary/25"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M2 16 C60 4 120 22 180 12 S260 4 298 14"
-              stroke="currentColor"
-              strokeWidth="6"
-              fill="none"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>{" "}
-        for the road — not just the workshop.
-      </h2>
+                {/* ============================================================
+                    PART 1 — IMAGE + MANIFESTO SPREAD
+                ============================================================ */}
+                <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
 
-      <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
-        {aboutUs.para1}
-      </p>
-    </header>
+                    {/* LEFT: Layered image composition (5 cols) */}
+                    <div className="relative order-2 lg:order-1 lg:col-span-5">
+                        <div className="relative mx-auto max-w-md lg:max-w-none">
 
-    {/* SECOND PARAGRAPH */}
-    <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
-      {aboutUs.para2}
-    </p>
+                            {/* Decorative dotted ring behind */}
+                            <div className="pointer-events-none absolute -inset-6 hidden lg:block">
+                                <div className="absolute inset-0 rounded-[2.5rem] border border-dashed border-primary/15" />
+                            </div>
 
-    {/* PULL QUOTE */}
-    <figure className="mt-7 border-l-2 border-primary/60 pl-4 sm:pl-6">
-      <RiQuillPenLine className="size-4 text-primary" />
+                            {/* Offset accent frame */}
+                            <div className="absolute -left-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-primary/25 sm:block" />
 
-      <blockquote className="mt-2 font-serif text-base italic leading-relaxed text-foreground sm:text-lg">
-        &ldquo;We don&apos;t tow your car to a garage. We bring the
-        garage to your car — with the same tools and the same
-        standards.&rdquo;
-      </blockquote>
+                            {/* Main image */}
+                            <div className="relative aspect-[4/5] w-full overflow-hidden rounded bg-muted shadow-2xl shadow-primary/10">
+                                <Image
+                                    src={banners?.aboutUs}
+                                    alt={`Certified mobile car mechanic team in ${city}`}
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 40vw"
+                                    className="object-cover"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
-      <figcaption className="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
-        — {SiteConfig.brandName} · Rescue Doctrine
-      </figcaption>
-    </figure>
+                                {/* Corner marks */}
+                                <div className="pointer-events-none absolute left-4 top-4">
+                                    <div className="absolute left-0 top-0 h-px w-8 bg-primary/70" />
+                                    <div className="absolute left-0 top-0 h-8 w-px bg-primary/70" />
+                                </div>
 
+                                {/* Top-right rating badge */}
+                                <div className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/50 px-2.5 py-1 backdrop-blur-md">
+                                    <div className="flex items-center gap-1.5">
+                                        <RiStarFill className="size-3 text-primary" />
+                                        <span className="text-[10px] font-bold text-white">
+                                            5.0
+                                        </span>
+                                        <span className="text-[9px] text-white/60">
+                                            rating
+                                        </span>
+                                    </div>
+                                </div>
 
-  </div>
+                                {/* Bottom: Certified team label */}
+                                <div className="absolute inset-x-0 bottom-0 p-5">
+                                    <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md">
+                                        <RiVerifiedBadgeFill className="size-3.5 text-primary" />
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-white">
+                                            Certified Team
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
 
-  {/* RIGHT — IMAGE */}
-  <div className="relative mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
+                            {/* Floating: Founded since badge */}
+                            <div className="absolute -bottom-5 -left-3 rounded-2xl border border-border bg-card p-3.5 shadow-xl shadow-black/[0.08] dark:shadow-black/40 sm:-left-5">
+                                <div className="flex items-center gap-3">
+                                    <div className="flex size-10 items-center justify-center rounded-xl bg-primary">
+                                        <RiShieldCheckFill className="size-5 text-primary-foreground" />
+                                    </div>
+                                    <div>
+                                        <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                                            Trusted Since
+                                        </p>
+                                        <p className="text-lg font-black leading-none text-foreground">
+                                            {foundedYear}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
 
-    {/* OFFSET ACCENT FRAME */}
-    <div className="absolute -right-2 -top-2 hidden h-full w-full rounded-[26px] border border-primary/30 sm:block lg:-right-3 lg:-top-3" />
+                            {/* Floating: 24/7 circular badge */}
+                            <div className="absolute -right-3 -top-3 hidden size-24 flex-col items-center justify-center rounded-full border-4 border-background bg-foreground text-center shadow-xl sm:-right-5 sm:-top-5 sm:flex">
+                                <span className="text-[9px] font-bold uppercase tracking-wider text-background/60">
+                                    Serving
+                                </span>
+                                <span className="text-lg font-black leading-none text-background">
+                                    Dubai
+                                </span>
+                                <span className="text-[9px] font-bold uppercase tracking-wider text-background/60">
+                                    24/7
+                                </span>
+                            </div>
+                        </div>
+                    </div>
 
-    {/* IMAGE CARD */}
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-muted shadow-xl shadow-foreground/[0.08] sm:rounded-[26px]">
+                    {/* RIGHT: Manifesto content (7 cols) */}
+                    <div className="order-1 flex flex-col justify-center lg:order-2 lg:col-span-7">
+                        {/* Headline with serif italic accent */}
+                        <h2 className="text-[2.2rem] font-bold leading-[1.02] -tracking-[0.03em] text-foreground sm:text-5xl lg:text-[3.5rem]">
+                            Dubai's Most{" "}
+                            <span className="relative inline-block">
+                                <span className="relative z-10 italic text-primary">
+                                    Trusted
+                                </span>
+                                <svg
+                                    className="absolute -bottom-1.5 left-0 h-3 w-full text-primary/25"
+                                    viewBox="0 0 300 12"
+                                    fill="none"
+                                    preserveAspectRatio="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M3 9C60 3 140 2 297 6"
+                                        stroke="currentColor"
+                                        strokeWidth="4"
+                                        strokeLinecap="round"
+                                    />
+                                </svg>
+                            </span>{" "}
+                            Mobile Car Repair Team
+                        </h2>
 
-      <div className="relative aspect-[4/3] w-full">
-        <Image
-          src={banners.aboutUs}
-          alt={`Professional mobile car mechanic team providing roadside repair services in ${city}`}
-          fill
-          priority={false}
-          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 85vw, 48vw"
-          // className="object-cover"
-        />
+                        {/* Pull-quote block — premium editorial moment */}
+                        <div className="relative mt-8 max-w-2xl">
+                            <RiDoubleQuotesL
+                                className="absolute -left-2 -top-4 size-8 text-primary/15"
+                                aria-hidden="true"
+                            />
+                            <p className="pl-6 font-serif text-base italic leading-relaxed text-foreground/90 sm:text-lg">
+                                A fully equipped garage on wheels — dispatched
+                                directly to your exact GPS location, wherever
+                                you are in Dubai.
+                            </p>
+                        </div>
 
-        {/* IMAGE GRADIENT */}
-        
-      </div>
+                        {/* Body paragraphs */}
+                        <div className="mt-6 space-y-4">
+                            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                                {aboutUs.para1}
+                            </p>
+                            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                                {aboutUs.para2}
+                            </p>
+                        </div>
 
-      {/* IMAGE FOOTER */}
-      <div className="grid grid-cols-3 divide-x divide-border border-t border-border bg-card">
-
-        <div className="min-w-0 px-2 py-3 sm:px-4 sm:py-4">
-          <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
-            Rating
-          </p>
-          <p className="mt-1 flex items-center gap-1 text-sm font-bold text-foreground">
-            5.0
-            <RiStarFill className="size-3 text-primary" />
-          </p>
-        </div>
-
-        <div className="min-w-0 px-2 py-3 sm:px-4 sm:py-4">
-          <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
-            Since
-          </p>
-          <p className="mt-1 text-sm font-bold text-foreground">
-            {foundedYear}
-          </p>
-        </div>
-
-        <div className="min-w-0 px-2 py-3 sm:px-4 sm:py-4">
-          <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
-            Coverage
-          </p>
-          <p className="mt-1 truncate text-sm font-bold text-foreground">
-            {city}
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-</div>
-
-
-
-    </section>
-  );
+                        {/* Mini stat strip — inline proof points */}
+                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-border/60 py-4">
+                            {[
+                                { value: `${foundedYear}`, label: "Founded" },
+                                { value: "500+", label: "Drivers helped" },
+                                { value: "16+", label: "Areas covered" },
+                                { value: "24/7", label: "Dispatch" },
+                            ].map((stat, i) => (
+                                <div key={i} className="flex items-baseline gap-1.5">
+                                    <span className="text-lg font-black leading-none text-foreground">
+                                        {stat.value}
+                                    </span>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                                        {stat.label}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
 }
-
-export default WhoWeAre;
