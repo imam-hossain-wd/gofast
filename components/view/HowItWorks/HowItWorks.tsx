@@ -311,67 +311,6 @@ export default function HowItWorks() {
                         })}
                     </div>
                 </div>
-
-                {/* ============================================================
-                    BOTTOM CTA BANNER — Full width, bold
-                ============================================================ */}
-                <div className="relative mt-16 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-card via-card to-primary/[0.04] p-6 sm:mt-20 sm:p-10">
-                    {/* Decorative background */}
-                    <div className="pointer-events-none absolute inset-0">
-                        <div className="absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full bg-primary/10 blur-3xl" />
-                        <div className="absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-primary/[0.06] blur-3xl" />
-                        <div
-                            className="absolute inset-0 opacity-[0.05]"
-                            style={{
-                                backgroundImage: `radial-gradient(circle, currentColor 1px, transparent 1px)`,
-                                backgroundSize: "20px 20px",
-                            }}
-                        />
-                    </div>
-
-                    <div className="relative flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-between lg:gap-8 lg:text-left">
-                        <div className="max-w-2xl">
-                            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-background/60 px-3 py-1 backdrop-blur-sm">
-                                <span className="relative flex size-1.5">
-                                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/60" />
-                                    <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
-                                </span>
-                                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-primary">
-                                    Ready when you are
-                                </span>
-                            </div>
-                            <h3 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
-                                Your car fixed in{" "}
-                                <span className="text-primary">under 30 minutes</span>
-                            </h3>
-                            <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-                                One call. Certified mechanics at your door. No
-                                workshop, no towing, no surprises.
-                            </p>
-                        </div>
-
-                        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                            <Link
-                                href={SiteConfig.numberCallLink}
-                                className="group relative inline-flex h-13 items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/40"
-                            >
-                                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                                <RiPhoneFill className="relative size-4" />
-                                <span className="relative">Call Now</span>
-                                <RiArrowRightLine className="relative size-4 transition-transform group-hover:translate-x-0.5" />
-                            </Link>
-                            <Link
-                                href={SiteConfig.whatsappCallLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex h-13 items-center justify-center gap-2 rounded-xl border-2 border-border bg-background/80 px-6 py-3.5 text-sm font-bold text-foreground backdrop-blur-sm transition-all hover:border-primary hover:bg-primary/5 hover:text-primary"
-                            >
-                                <RiWhatsappFill className="size-4" />
-                                WhatsApp
-                            </Link>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
     );
