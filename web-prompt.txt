@@ -1,12 +1,26 @@
 
 
 
+_______________________ GOfast ___________________________________
+
+i have provide you my latest nextjs app router gofast website packze.json file, siteconfig file, component.json file, global.css file ....as a  world top class frontend web developer , designer and best ui ux you have to redesign a completed website which should be very professional , responsive  for all devices, efficative , eye catching , world class ultra modern design and perfect,,,i will provide one by one component you have to redesign it and make it more efficative , modern , unique and must different design ,,, so save it in your memory 
+
+_______________________________________________________
+
+
+__________________ redesign prompt ___________________________________
+
+this is a hero section, you have to redesign it , make it different professional design which is very efficative , world class ultra modern , responsive for all devices and unique and perfect,,so redesign it
+
+
+____________dark background prompt ___________________________________
+
+this is perfect but you have to modify it ,,use a world class ultra modern dark background and is very efficative and eye catching
 
 
 
 
-
-
+_________________________________________________________________
 as a world top class frontned web developer  , design and ui ux expert you have to make this hero section more beautiful , efficative , modern , eye catching , totally different and world class ultra modern design and remove phone number and whatsapp button from hero component,,,,pixel perfect design ,,,perfect frontsize and font and make it perfect and modern 
 
 
