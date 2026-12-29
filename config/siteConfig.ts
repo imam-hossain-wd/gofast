@@ -6,7 +6,7 @@ export const SiteConfig = {
     url: "https://www.gofastcarrepair.com",
     email: "gofastcarrepair@gmail.com",
     description: "gofast Car Repair Auto Mechanic Servic delivers 24/7 doorstep car repair and maintenance service across Dubai. Certified mechanics, transparent pricing, and a 5 to 30 minutes response time wherever your car breaks down, we come to you.",
-    displayNumber: "+971 55 101 1096",
+    displayNumber: "+971 55 749 1962",
     ogImage:"/ogImage.png",
     foundedYear:"2020",
     phoneNumber: "+971557491962", 
