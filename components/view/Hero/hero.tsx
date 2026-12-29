@@ -17,6 +17,7 @@ import {
 
 import { banners } from "@/config/imageConfig";
 import { SiteConfig } from "@/config/siteConfig";
+import Link from "next/link";
 
 /* ----------------------------------------------------------------
    DATA
@@ -267,7 +268,7 @@ export function Hero() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/60 sm:text-base">
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white sm:text-base">
               Certified mobile mechanics and battery specialists across Dubai —
               dispatched to your door{" "}
               <span className="font-semibold text-white">
@@ -278,15 +279,15 @@ export function Hero() {
 
             {/* CTA row */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
+              <Link
                 href={numberCallLink}
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#f7c65a] to-[#e0a52e] px-6 py-3 text-sm font-bold text-[#1a1305] shadow-[0_0_30px_-4px_rgba(245,185,66,0.65),0_10px_30px_-10px_rgba(245,185,66,0.5)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_40px_-4px_rgba(245,185,66,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b942] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#f7c65a] to-[#e0a52e] px-6 py-3 text-sm font-bold text-[#1a1305]  transition-all hover:-translate-y-0.5  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b942] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
               >
                 <RiPhoneFill className="size-4" />
                 Call now · {displayNumber}
                 <RiArrowRightLine className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </a>
-              <a
+              </Link>
+              <Link
                 href={whatsappCallLink}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -295,7 +296,7 @@ export function Hero() {
                 <RiWhatsappFill className="size-4 text-[#f5b942]" />
                 WhatsApp dispatch
                 <RiArrowRightUpLine className="size-4 text-white/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              </Link>
             </div>
 
             {/* Trust checklist */}
