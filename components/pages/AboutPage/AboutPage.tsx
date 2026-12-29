@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import type { Metadata } from "next";
 import {
   RiArrowRightLine,
   RiArrowRightUpLine,
@@ -32,17 +31,7 @@ import { SiteConfig } from "@/config/siteConfig";
 import { aboutUs } from "@/data/businessInfo";
 import { banners } from "@/config/imageConfig";
 
-/* ------------------------------------------------------------------ */
-/*  Page metadata                                                     */
-/* ------------------------------------------------------------------ */
-export const metadata: Metadata = {
-  title: `About Us — ${SiteConfig.brandName}`,
-  description: `The story behind ${SiteConfig.brandName}: certified mobile mechanics serving ${SiteConfig.city} since ${SiteConfig.foundedYear}.`,
-};
 
-/* ------------------------------------------------------------------ */
-/*  Data                                                              */
-/* ------------------------------------------------------------------ */
 const RECORDS = [
   { label: "Founded", value: SiteConfig.foundedYear, unit: "" },
   { label: "Response", value: "5–30", unit: "min" },
